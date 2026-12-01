@@ -36,3 +36,7 @@ You lose when the clock reaches 0:00.
 There is a question generator script inside build_questions.py. It takes information from the nflreadpy library and makes questions
 based on the template in the function. Right now it has TD from a QB, played for team A and team B, and 100-yd games (rushing/receiving) vs. a team.
 Questions are generated to questions.json.
+
+
+## github for other krillions
+https://github.com/Lionel-Messi-10/deep-dive.git
