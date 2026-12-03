@@ -4,6 +4,8 @@ In PyCharm: open the project, create a `.venv` interpreter, install `requirement
 
 Until the backend exists, `api.js` just uses a mock backend with a sample question/answer set.
 
+The mock answer checker accepts an exact answer or corrects a unique one-letter typo in one of its five sample names. It shows the corrected name with the result. Ambiguous or more distant spellings remain wrong answers. The correction list will need to use the full player dataset when answer checking moves to the backend.
+
 ## Switch to the real backend
 
 Set `USE_MOCK = false` at the top of `static/js/api.js`. The frontend then calls two endpoints:
