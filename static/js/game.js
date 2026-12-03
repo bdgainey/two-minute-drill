@@ -102,7 +102,8 @@
 
     if (res.correct) {
       const tone = res.rarity === 'rare' || res.rarity === 'hail_mary' ? 'gold' : 'good';
-      showResult(res.play.label, '+' + res.play.yards + ' yards · ' + res.matchedName, tone);
+      const answerText = res.corrected ? 'Corrected to ' + res.matchedName : res.matchedName;
+      showResult(res.play.label, '+' + res.play.yards + ' yards · ' + answerText, tone);
     } else {
       showResult('INCOMPLETE', '"' + answer + '" doesn\'t count', 'bad');
     }
