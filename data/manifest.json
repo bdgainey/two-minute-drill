@@ -1,0 +1,294 @@
+{
+  "version": "e5dcdab9b9cc64b022f0",
+  "players": 26512,
+  "questions": 2161,
+  "legacyQuestions": 600,
+  "families": {
+    "career_threshold": 21,
+    "college_team": 704,
+    "draft_round": 56,
+    "team_position_era": 503,
+    "team_position": 256,
+    "hundred_yards": 64,
+    "season_threshold": 21,
+    "td_from_qb": 40,
+    "two_teams": 496
+  },
+  "sources": [
+    {
+      "name": "players.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv.gz",
+      "sha256": "e4fa8dd3604b981c54c66f5c6c47a04e85949d86ee1d07ac226be6b140193b19"
+    },
+    {
+      "name": "week-1999.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_1999.csv.gz",
+      "sha256": "3d05b6301ebcc98b22772714a08492f2d50917a38326559422d9734cac62eca6"
+    },
+    {
+      "name": "pbp-1999.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_1999.parquet",
+      "sha256": "dcf640fd18e4cdea03dba14c733bbcbd89796f100c509249b6ba5e3cff9e904c"
+    },
+    {
+      "name": "week-2000.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2000.csv.gz",
+      "sha256": "3902d90bae54eb36650a6d7f5f7f673eb7cce6223f37da136173c26444aa622c"
+    },
+    {
+      "name": "pbp-2000.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2000.parquet",
+      "sha256": "595c3b0eefeb91afd6f08c629669823b31e63c34304c98faed09adf4fbd54706"
+    },
+    {
+      "name": "week-2001.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2001.csv.gz",
+      "sha256": "143635d966505711b6cc730f69ab223a04f6c2de5f74a93de2b5aafab1e57e7e"
+    },
+    {
+      "name": "pbp-2001.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2001.parquet",
+      "sha256": "59744592891e1725c7a273614be24fbd4366d6a56862bfbf52024b35a9510879"
+    },
+    {
+      "name": "week-2002.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2002.csv.gz",
+      "sha256": "f69da395ed703409777bb22307fe323625d6b608ac63dfeb9bf6fcff9e641968"
+    },
+    {
+      "name": "pbp-2002.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2002.parquet",
+      "sha256": "7cfad162c45427842240620921ea426da4bd5a32d18a7f3406b7f739a7242914"
+    },
+    {
+      "name": "week-2003.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2003.csv.gz",
+      "sha256": "6fd11535b8f1337cd28744b12366f2644d41c9928e6f06f483655b0bafaf83c3"
+    },
+    {
+      "name": "pbp-2003.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2003.parquet",
+      "sha256": "91359ac9f33fa64e35a2ab6bf78647c4c1114f1cf1d88db1b6cecf54afdd3343"
+    },
+    {
+      "name": "week-2004.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2004.csv.gz",
+      "sha256": "4a2d254b2fe9b364b98bf03eae0c336781d1e88a25b931992f3b8d9adf40661e"
+    },
+    {
+      "name": "pbp-2004.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2004.parquet",
+      "sha256": "ed20c84ae8eb7910a6a25fa3f355672f1b599f12376d980b134a521c570604ce"
+    },
+    {
+      "name": "week-2005.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2005.csv.gz",
+      "sha256": "9db3f2dfc7a9d19dc710def609cf46445373819959dd22bca116b526129c543e"
+    },
+    {
+      "name": "pbp-2005.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2005.parquet",
+      "sha256": "dd7ebebadfc5ef6e82f716bb9166af15c1afb3d63de50b23d1467ba1ace61961"
+    },
+    {
+      "name": "week-2006.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2006.csv.gz",
+      "sha256": "e20598cc24de846a73957673d41544b8f38aa2f6ec96aaf68aad110bb424a52f"
+    },
+    {
+      "name": "pbp-2006.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2006.parquet",
+      "sha256": "78a1f320575b8a8f5678f50a4d57e2fc847ac2bdcc180202b4ebb2dc92202928"
+    },
+    {
+      "name": "week-2007.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2007.csv.gz",
+      "sha256": "00b2417d6ed3bf295760e70e76cbff59dbc8ae98540a00771ded2542d751bbbe"
+    },
+    {
+      "name": "pbp-2007.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2007.parquet",
+      "sha256": "44b1ae45868d6e86ee41abcebc60c4a2574817a60e2b6f1a84065c18d9f98cfb"
+    },
+    {
+      "name": "week-2008.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2008.csv.gz",
+      "sha256": "42b98db6d660eb11b3421fd8ff35f84cc52d613b839c65580f69983c49ee5f30"
+    },
+    {
+      "name": "pbp-2008.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2008.parquet",
+      "sha256": "ec3bf1fd5d7ba77be313635568c55981dd7ce68cdfce3ae3fbc59cdf7a73d547"
+    },
+    {
+      "name": "week-2009.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2009.csv.gz",
+      "sha256": "0e8a9a2a0845a781d4a7c386a98670d00cf692f64bfdf6668c103277918e00cc"
+    },
+    {
+      "name": "pbp-2009.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2009.parquet",
+      "sha256": "2cd62a5e629219fad7fdcec125126051e370b08894792250fa3612f38f51bac0"
+    },
+    {
+      "name": "week-2010.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2010.csv.gz",
+      "sha256": "7fb480b899ccc890383e14d582b82399b2f67857ef178be3985cd39cfaf17bb9"
+    },
+    {
+      "name": "pbp-2010.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2010.parquet",
+      "sha256": "3cde8e856a5b26652cd8419e35476f9e68139f0bca65e2f05c1087f778366ea0"
+    },
+    {
+      "name": "week-2011.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2011.csv.gz",
+      "sha256": "70abde2662472a302c740d4929c8b4e228b3e2118518fc2c84baeddb8671ebe3"
+    },
+    {
+      "name": "pbp-2011.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2011.parquet",
+      "sha256": "cf8385a1c160b5b4148a73adb4b1898300119b1fdec5346d874c55801364df6d"
+    },
+    {
+      "name": "week-2012.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2012.csv.gz",
+      "sha256": "e4518ebbc1bdad18dd2e4e71acadfd15c529ea1d82766893a3cd0600f54f35c4"
+    },
+    {
+      "name": "pbp-2012.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2012.parquet",
+      "sha256": "5ef7dfde98d5f14131d42ee8d161bd69616694952f93c577ed074d5974684988"
+    },
+    {
+      "name": "week-2013.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2013.csv.gz",
+      "sha256": "c15b8edb523494b572d27bf01fbc3ccb3b38a5b61c830984d37bad04680c5325"
+    },
+    {
+      "name": "pbp-2013.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2013.parquet",
+      "sha256": "4fb81b357bc309385fd816139f3c60c1d98fd689a57684430bd02c3beac5a7dc"
+    },
+    {
+      "name": "week-2014.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2014.csv.gz",
+      "sha256": "62494204f506f5fb6cca6fd8f109cc037f807817f80284045abb7bac5b6f0d3e"
+    },
+    {
+      "name": "pbp-2014.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2014.parquet",
+      "sha256": "27f73b65f29256b9ba030035407fa9b7b9539d7656f257ab13417288fb800f1f"
+    },
+    {
+      "name": "week-2015.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2015.csv.gz",
+      "sha256": "9862a25a5be51d4c825164640e82effe3c3e575d07d6253defd06db7415e917c"
+    },
+    {
+      "name": "pbp-2015.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2015.parquet",
+      "sha256": "88e7e4aa8284ce74bcd7dac513ea1f6cfcd37c5dbe70597328ebc5006f7c86b7"
+    },
+    {
+      "name": "week-2016.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2016.csv.gz",
+      "sha256": "6445c18bdc8d54e66785b5724856cb81ea30ccb8e03d706843b3af24ed30ad22"
+    },
+    {
+      "name": "pbp-2016.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2016.parquet",
+      "sha256": "38d95978904775106a5687e35595049da688df73b820c7f654631aacc28edf2a"
+    },
+    {
+      "name": "week-2017.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2017.csv.gz",
+      "sha256": "e9e59b3bceedccb294ec81ca60ca9c95acd07dfdfd1aaf8b5a77df387fae410d"
+    },
+    {
+      "name": "pbp-2017.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2017.parquet",
+      "sha256": "0d7f3508ce655da12672c92341159e058640f80b3d8f0c8b1b649b77e4b520e2"
+    },
+    {
+      "name": "week-2018.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2018.csv.gz",
+      "sha256": "12b8966faaa29a4a353d5ec3cd8d014f6ed8431a14c6eb5bc8fd491f630452c5"
+    },
+    {
+      "name": "pbp-2018.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2018.parquet",
+      "sha256": "f7094b6b7e823a7fbd77702200a96596ca8ae838764eb43237df2b4f2f3006dc"
+    },
+    {
+      "name": "week-2019.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2019.csv.gz",
+      "sha256": "992bd198a5f85df4b347b037dd80f9aed412cdd635c46e54347a17230e1e556d"
+    },
+    {
+      "name": "pbp-2019.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2019.parquet",
+      "sha256": "c336c366cdbc64eed18ada671a8dbe916051ea975f87ca2c454827633ed5353d"
+    },
+    {
+      "name": "week-2020.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2020.csv.gz",
+      "sha256": "0bb3d1b8e7ad6c7f43823e616de1dd487a05c1cd752be7d645fcc9cea4eb3282"
+    },
+    {
+      "name": "pbp-2020.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2020.parquet",
+      "sha256": "05542194fdf3eed4b99d52847bba784bea3bea77448efa3b3acd6b640b5ab554"
+    },
+    {
+      "name": "week-2021.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv.gz",
+      "sha256": "7b80342d3670f599399bc9ab9a03b56ea321008a2e2580ee65ee4bd07b430907"
+    },
+    {
+      "name": "pbp-2021.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2021.parquet",
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4"
+    },
+    {
+      "name": "week-2022.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2022.csv.gz",
+      "sha256": "5bf1f77871155a56ff829c762531eb3ffef419810fc298f2dc8fe144d64a61bd"
+    },
+    {
+      "name": "pbp-2022.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet",
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63"
+    },
+    {
+      "name": "week-2023.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv.gz",
+      "sha256": "ed7482041afbde3bd9cdda625db8def301b340e360aa88788101332649a10905"
+    },
+    {
+      "name": "pbp-2023.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet",
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053"
+    },
+    {
+      "name": "week-2024.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv.gz",
+      "sha256": "88d19db72f496f554c4b6c0229441b83aee88661053efd961be54da52f1a0fd1"
+    },
+    {
+      "name": "pbp-2024.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.parquet",
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+    },
+    {
+      "name": "week-2025.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz",
+      "sha256": "ad847cdaa9bccb89b70116ab0174bf57c6f75abc1268885009e106ca98955b76"
+    },
+    {
+      "name": "pbp-2025.parquet",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2025.parquet",
+      "sha256": "4137176d4fd558c95a9d857509452ac22c1b3d043a963471aff5fb66c666c7ce"
+    }
+  ]
+}
