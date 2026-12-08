@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: drill
+      POSTGRES_PASSWORD: drill-local-only
+      POSTGRES_DB: drill
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drill -d drill"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - game-data:/var/lib/postgresql/data
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://drill:drill-local-only@db:5432/drill
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8080}:8080"
+volumes:
+  game-data:

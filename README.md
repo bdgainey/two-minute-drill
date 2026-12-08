@@ -1,44 +1,61 @@
-## How to run
+# Two Minute Drill
 
-In PyCharm: open the project, create a `.venv` interpreter, install `requirements.txt`, then run `app.py`.
+Two minutes, 75 yards, down 21–17. Name an eligible NFL player to move the ball. Familiar answers gain 5–10 yards, rarer answers can go for 35, and a qualifying long shot can win on a Hail Mary.
 
-Until the backend exists, `api.js` just uses a mock backend with a sample question/answer set.
+- **Daily Drive** gives everyone the same question order and scoring rules. The first drive counts, unranked replays follow, and the challenge resets at 00:00 UTC.
+- **Unlimited Play** rotates through new questions and categories.
+- **Practice** has no game clock and offers eligible answer examples after each question.
 
-The mock answer checker accepts an exact answer or corrects a unique one-letter typo in one of its five sample names. It shows the corrected name with the result. Ambiguous or more distant spellings remain wrong answers. The correction list will need to use the full player dataset when answer checking moves to the backend.
+Guests can play immediately. A cookie keeps your drives, streaks and personal records in the same browser. Use each player once per drive. Non-scoring plays, misses and skips run five seconds off by default. The clock keeps running while you type and while the play animates.
 
-## Switch to the real backend
+![Two Minute Drill landing page](docs/screenshots/desktop-landing.png)
 
-Set `USE_MOCK = false` at the top of `static/js/api.js`. The frontend then calls two endpoints:
+## Run locally
 
-`POST /api/game/start`
+Python 3.12 is required. Node is needed only for JavaScript syntax checks.
 
-`POST /api/game/answer`
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/flask --app app migrate
+.venv/bin/flask --app app check-data
+.venv/bin/flask --app app run
+```
 
-## Game system
+Open [the local game](http://127.0.0.1:5000). The checked-in SQLite football catalog contains 2,161 questions and 26,512 player identities. Game data is saved separately in `instance/game.sqlite3`.
 
-| Field          | Values                                                                  |
-|----------------|-------------------------------------------------------------------------|
-| `rarity`       | `"common"`, `"uncommon"`, `"rare"`, `"hail_mary"`, or `null` when wrong |
-| `play.type`    | `"run"`, `"pass"`, `"hail_mary"`, `"incomplete"` (picks the animation)  |
-| `play.label`   | Big text shown after the play, e.g. `"BIG RUN"`                         |
-| `ballOn`       | New field position, 0–100 (100 = touchdown)                             |
-| `nextQuestion` | `null` when `touchdown` is true                                         |
+```bash
+docker compose up --build --wait
+curl -fsS http://127.0.0.1:8080/api/ready
+```
 
-A wrong answer returns `correct: false`, `play.type: "incomplete"`, `yards: 0`, the same `ballOn`, and the next question.
+Compose runs Gunicorn and PostgreSQL. The database lives in a named volume. The Compose app port binds to loopback.
 
-## How the clock works
+## Contribute
 
-The frontend runs the 2:00 clock and pauses it while an answer is checked and while the play runs, so a slow server won't waste time.
-It sends `clockRemaining` with each answer in case the backend wants it.
-After every play, 10 seconds run off (`RUNOFF_SECONDS` in `game.js`).
-You lose when the clock reaches 0:00.
+Use an isolated test database, keep the production question answers on the server, and add a regression test for gameplay changes. Submit changes through a topic branch and pull request.
 
-## Question generator
+```bash
+make setup
+make lint
+make test
+make evaluate
+make simulate
+```
 
-There is a question generator script inside build_questions.py. It takes information from the nflreadpy library and makes questions
-based on the template in the function. Right now it has TD from a QB, played for team A and team B, and 100-yd games (rushing/receiving) vs. a team.
-Questions are generated to questions.json.
+For Playwright on Linux with missing system libraries, run `.venv/bin/python -m playwright install --with-deps chromium`. To regenerate a licensed source snapshot, run `make ingest` and review the provenance and validation in [DATA.md](docs/DATA.md).
 
+## Stack and release
 
-## github for other krillions
-https://github.com/Lionel-Messi-10/deep-dive.git
+Flask, Gunicorn, SQLAlchemy, PostgreSQL in production, SQLite locally, RapidFuzz, and vanilla JavaScript with a Canvas football field. The read-only football catalog is a separate indexed SQLite database. Gameplay requires no live football feed or LLM.
+
+- [Architecture and state transitions](docs/ARCHITECTURE.md)
+- [API](docs/API.md)
+- [Football data and attribution](docs/DATA.md)
+- [Name recognition and rarity](docs/AI_ARCHITECTURE.md)
+- [Measured evaluation and simulations](docs/EVALUATION.md)
+- [Security](docs/SECURITY.md)
+- [Deploy, back up and roll back](docs/DEPLOYMENT.md)
+- [Product roadmap](docs/PRODUCT_ROADMAP.md)
+
+Two Minute Drill is an independent football trivia game with no NFL affiliation. Football facts were adapted from [nflverse contributors](https://github.com/nflverse/nflverse-data) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Draft facts in the player catalog are credited to Pro Football Reference via nflverse. The Barlow Condensed font is covered by the bundled [SIL Open Font License](static/fonts/OFL.txt).

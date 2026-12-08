@@ -1,0 +1,71 @@
+name: Verify release
+
+on:
+  pull_request:
+  push:
+    branches: [main, "production/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_USER: drill
+          POSTGRES_PASSWORD: drill-test-only
+          POSTGRES_DB: drill
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U drill"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m ruff check .
+          python -m ruff format --check .
+          node --check static/js/api.js
+          node --check static/js/field.js
+          node --check static/js/game.js
+      - run: python -m pytest -q
+      - run: |
+          python -m flask --app app migrate
+          python -m pytest -q -m "not browser"
+        env:
+          DATABASE_URL: postgresql://drill:drill-test-only@localhost:5432/drill
+          TEST_DATABASE_URL: postgresql://drill:drill-test-only@localhost:5432/drill
+      - run: |
+          python -m pip_audit --strict -r requirements.txt
+          python -m flask --app app check-data
+          python -m scripts.evaluate > recognition.json
+          python -m scripts.simulate --drives 200 > balance.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation
+          path: |
+            recognition.json
+            balance.json
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker compose up --build --detach --wait --wait-timeout 120
+          curl -fsS http://127.0.0.1:8080/api/ready
+          curl -fsS http://127.0.0.1:8080/ -o /tmp/tmd-landing.html
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down --volumes
