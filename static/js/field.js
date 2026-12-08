@@ -29,11 +29,13 @@
       this.canvas = canvas;
       this.ctx = canvas.getContext('2d');
       this.anim = null;
+      this.frameId = null;
+      this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
       this.reset(25);
       this.cameraY = this.cameraTarget;
       this.resize();
-      window.addEventListener('resize', () => this.resize());
-      requestAnimationFrame(time => this.frame(time));
+      this.observer = new ResizeObserver(() => this.resize());
+      this.observer.observe(canvas);
     }
 
     // line players up
@@ -43,7 +45,8 @@
       this.defense = DEFENSE.map(p => ({ x: p.x, y: Math.min(lineOfScrimmage + p.dy, 109) }));
       const qb = this.player('QB');
       this.ball = { x: qb.x + 1, y: qb.y, lift: 0, visible: true };
-      this.cameraTarget = lineOfScrimmage;
+      this.cameraTarget = Math.min(lineOfScrimmage, 100);
+      this.queueFrame();
     }
 
     player(role) {
@@ -52,44 +55,53 @@
 
     // match screen size
     resize() {
-      const ratio = window.devicePixelRatio || 1;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       this.width = this.canvas.clientWidth;
       this.height = this.canvas.clientHeight;
       this.canvas.width = this.width * ratio;
       this.canvas.height = this.height * ratio;
       this.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      this.queueFrame();
     }
 
     // yards = screen pixels
     get scale() {
-      return Math.min(this.width / 60, this.height / 45); // pixels per yard
+      return Math.min(this.width / 60, this.height / (this.height <= 240 ? 26 : 45));
     }
 
     toScreen(x, y) {
       return {
         x: this.width / 2 + x * this.scale,
-        y: this.height * 0.75 - (y - this.cameraY) * this.scale
+        y: this.height * (this.height <= 240 ? 0.65 : 0.75) - (y - this.cameraY) * this.scale
       };
     }
 
     // drawing
+    queueFrame() {
+      if (this.frameId === null) this.frameId = requestAnimationFrame(t => this.frame(t));
+    }
+
     frame(time) {
+      this.frameId = null;
       if (this.anim) this.updateAnimation(time);
-      this.cameraY += (this.cameraTarget - this.cameraY) * 0.08;
-      this.draw();
-      requestAnimationFrame(t => this.frame(t));
+      const drift = this.cameraTarget - this.cameraY;
+      this.cameraY += this.reduced.matches || Math.abs(drift) < .1 ? drift : drift * .18;
+      if (this.width > 0 && this.height > 0) this.draw();
+      if (this.anim || Math.abs(this.cameraTarget - this.cameraY) >= .1) this.queueFrame();
     }
 
     draw() {
       const ctx = this.ctx;
       const s = this.scale;
-      ctx.fillStyle = '#0a1424';
+      ctx.fillStyle = '#172a1d';
       ctx.fillRect(0, 0, this.width, this.height);
 
       // grass and end zones
-      this.box(-HALF_WIDTH, -10, HALF_WIDTH, 110, '#3f9a36');
-      this.box(-HALF_WIDTH, -10, HALF_WIDTH, 0, '#2f7d2c');
-      this.box(-HALF_WIDTH, 100, HALF_WIDTH, 110, '#2f7d2c');
+      for (let y = 0; y < 100; y += 5) {
+        this.box(-HALF_WIDTH, y, HALF_WIDTH, y + 5, y % 10 ? '#225b3d' : '#2a6747');
+      }
+      this.box(-HALF_WIDTH, -10, HALF_WIDTH, 0, '#182f22');
+      this.box(-HALF_WIDTH, 100, HALF_WIDTH, 110, '#182f22');
 
       // yard lines every 5 yards, numbers every 10
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
@@ -120,14 +132,16 @@
       this.line(-3, 110, 3, 110);
 
       // line of scrimmage
-      ctx.strokeStyle = '#58b4ff';
+      ctx.strokeStyle = '#d6fa7b';
       ctx.lineWidth = 3;
       this.line(-HALF_WIDTH, this.los, HALF_WIDTH, this.los);
 
       // players and ball
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffd486';
       this.defense.forEach(p => this.drawX(p));
+      ctx.strokeStyle = '#f0f4e9';
       this.offense.forEach(p => this.drawO(p));
       if (this.ball.visible) this.drawBall();
     }
@@ -172,17 +186,18 @@
 
     // plays
     animate({ type, yards }) {
+      if (this.reduced.matches || document.hidden) return Promise.resolve();
       return new Promise(resolve => {
         const qb = this.player('QB');
         let carrier, endY, duration;
         if (type === 'run') {
-          carrier = this.player('RB'); endY = this.los + yards; duration = 1200 + yards * 20;
+          carrier = this.player('RB'); endY = this.los + yards; duration = 440 + yards * 5;
         } else if (type === 'hail_mary') {
-          carrier = this.player('WR1'); endY = 105; duration = 2400;
+          carrier = this.player('WR1'); endY = 105; duration = 1000;
         } else if (type === 'pass') {
-          carrier = this.player('WR3'); endY = this.los + yards; duration = 1600;
+          carrier = this.player('WR3'); endY = this.los + yards; duration = 610;
         } else {
-          carrier = this.player('WR3'); endY = this.los + 10; duration = 1300;
+          carrier = this.player('WR3'); endY = this.los + 10; duration = 430;
         }
 
         const thrown = type !== 'run';
@@ -197,6 +212,7 @@
           miss: type === 'incomplete',
           defenseStart: this.defense.map(d => ({ x: d.x, y: d.y }))
         };
+        this.queueFrame();
       });
     }
 
@@ -234,10 +250,88 @@
       if (t === 1) {
         if (a.miss) this.ball.visible = false;
         this.anim = null;
-        setTimeout(a.resolve, 600);
+        a.resolve();
       }
     }
   }
 
+  function drawHero(canvas) {
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#152d20';
+    ctx.fillRect(0, 0, 1000, 520);
+    for (let x = 50; x < 950; x += 45) {
+      ctx.fillStyle = x % 2 ? '#286346' : '#21563c';
+      ctx.fillRect(x, 45, 45, 430);
+      ctx.strokeStyle = '#c9ecd3';
+      ctx.globalAlpha = .4;
+      ctx.beginPath();
+      ctx.moveTo(x, 45);
+      ctx.lineTo(x, 475);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    ctx.strokeStyle = '#c9ecd399';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(50, 45, 900, 430);
+    ctx.fillStyle = '#c9ecd396';
+    ctx.font = 'bold 28px system-ui';
+    ctx.textAlign = 'center';
+    for (let i = 1; i < 10; i++) {
+      const x = 50 + i * 90;
+      const label = String(Math.min(i, 10 - i) * 10);
+      ctx.fillText(label, x, 102);
+      ctx.fillText(label, x, 437);
+    }
+    for (let x = 59; x < 950; x += 18) {
+      ctx.fillRect(x, 188, 2, 12);
+      ctx.fillRect(x, 320, 2, 12);
+    }
+    ctx.strokeStyle = '#a8cd90';
+    ctx.globalAlpha = .43;
+    ctx.beginPath();
+    ctx.moveTo(275, 45);
+    ctx.lineTo(275, 475);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    const offense = [[295, 165], [249, 215], [249, 247], [249, 280], [249, 313], [295, 356], [190, 262], [154, 293]];
+    const defense = [[326, 211], [326, 242], [326, 278], [326, 311], [400, 164], [434, 245], [407, 353]];
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#edfae6';
+    for (const [x, y] of offense) {
+      ctx.beginPath();
+      ctx.arc(x, y, 9, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = '#ffd486';
+    for (const [x, y] of defense) {
+      ctx.beginPath();
+      ctx.moveTo(x - 7, y - 7);
+      ctx.lineTo(x + 7, y + 7);
+      ctx.moveTo(x - 7, y + 7);
+      ctx.lineTo(x + 7, y - 7);
+      ctx.stroke();
+    }
+    function route(points, color, dash = []) {
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = color;
+      ctx.setLineDash(dash);
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const [x, y] = points.at(-1);
+      ctx.beginPath();
+      ctx.moveTo(x - 15, y - 9);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x - 15, y + 9);
+      ctx.stroke();
+    }
+    route([[307, 165], [496, 165], [570, 119], [785, 119]], '#d6fa7b');
+    route([[307, 356], [480, 356], [575, 260], [803, 260]], '#bfdbbf', [10, 9]);
+    route([[168, 294], [208, 294], [291, 332], [535, 332]], '#d6fa7b', [10, 9]);
+  }
+
   window.FieldRenderer = FieldRenderer;
+  window.drawHeroField = drawHero;
 })();

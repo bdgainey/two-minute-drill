@@ -1,33 +1,14 @@
 import random
 
-
 PLAY_TYPES = {
-    "common": {
-        "type": "run",
-        "label": "SHORT GAIN",
-        "min": 5,
-        "max": 10
-    },
-    "uncommon": {
-        "type": "run",
-        "label": "BIG RUN",
-        "min": 12,
-        "max": 20
-    },
-    "rare": {
-        "type": "pass",
-        "label": "DEEP PASS",
-        "min": 25,
-        "max": 35
-    },
-    "hail_mary": {
-        "type": "hail_mary",
-        "label": "HAIL MARY!"
-    }
+    "common": {"type": "run", "label": "SHORT GAIN", "min": 5, "max": 10},
+    "uncommon": {"type": "run", "label": "BIG RUN", "min": 12, "max": 20},
+    "rare": {"type": "pass", "label": "DEEP PASS", "min": 25, "max": 35},
+    "hail_mary": {"type": "hail_mary", "label": "HAIL MARY!"},
 }
 
 
-def evaluate_play(rarity, ball_on, matched_name=None):
+def evaluate_play(rarity, ball_on, matched_name=None, *, draw=random.randint):
     if not 0 <= ball_on <= 100:
         raise ValueError("Invalid field position")
 
@@ -37,26 +18,16 @@ def evaluate_play(rarity, ball_on, matched_name=None):
             "correct": False,
             "matchedName": None,
             "rarity": None,
-            "play": {
-                "type": "incomplete",
-                "label": "INCOMPLETE",
-                "yards": 0
-            },
+            "play": {"type": "incomplete", "label": "INCOMPLETE", "yards": 0},
             "ballOn": ball_on,
-            "touchdown": False
+            "touchdown": False,
         }
 
     play = PLAY_TYPES[rarity]
     yards_remaining = 100 - ball_on
 
     # yards gained
-    if rarity == "hail_mary":
-        yards = yards_remaining
-    else:
-        yards = min(
-            random.randint(play["min"], play["max"]),
-            yards_remaining
-        )
+    yards = yards_remaining if rarity == "hail_mary" else min(draw(play["min"], play["max"]), yards_remaining)
 
     new_position = ball_on + yards
     touchdown = new_position == 100
@@ -71,11 +42,7 @@ def evaluate_play(rarity, ball_on, matched_name=None):
         "correct": True,
         "matchedName": matched_name,
         "rarity": rarity,
-        "play": {
-            "type": play["type"],
-            "label": label,
-            "yards": yards
-        },
+        "play": {"type": play["type"], "label": label, "yards": yards},
         "ballOn": new_position,
-        "touchdown": touchdown
+        "touchdown": touchdown,
     }

@@ -2,90 +2,147 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Two Minute Drill</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tiny5&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0c130f">
+  <meta name="description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ image }}">
+  <meta property="og:image:alt" content="Two Minute Drill. Two minutes. Seventy-five yards. One drive.">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>{{ title }}</title>
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/field.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/game.js') }}"></script>
 </head>
 <body>
-  <main class="stage" id="stage">
-    <canvas id="field" aria-hidden="true"></canvas>
-
-    <!-- scoreboard -->
-    <section class="scoreboard" aria-label="Scoreboard">
-      <div class="sb-box frame">
-      <div class="sb-teams">
-        <div class="sb-team home"><span class="sb-name">HOME</span><span class="sb-score" id="homeScore">17</span></div>
-        <div class="sb-team away"><span class="sb-name">AWAY</span><span class="sb-score" id="awayScore">21</span></div>
-      </div>
-      <div class="sb-clock"><span>4TH</span><span id="clock">2:00</span></div>
-      <div class="sb-ball" id="ballOn">OWN 25 · 75 TO GO</div>
-      </div>
-      <div class="runoff" id="runoff" aria-hidden="true"></div>
-    </section>
-
-    <!-- question bubble -->
-    <section class="question" id="questionBox" aria-live="polite">
-      <p id="questionText">Your first question appears at kickoff.</p>
-    </section>
-
-    <!-- result of the last play -->
-    <div class="result" id="result" aria-live="assertive">
-      <div class="result-title" id="resultTitle"></div>
-      <div class="result-sub" id="resultSub"></div>
-      <div class="result-note" id="resultNote"></div>
+  <a class="sr-only skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" id="brand" aria-label="Two Minute Drill home"><span class="mark" aria-hidden="true">2<span>:</span>00</span><span>TWO MINUTE<br>DRILL</span></a>
+      <nav aria-label="Main navigation">
+        <button class="nav-action" type="button" data-open="help">How to play</button>
+        <button class="nav-action" type="button" data-open="leaderboard">Leaderboard</button>
+        <button class="nav-action" type="button" data-open="stats">My stats</button>
+      </nav>
     </div>
-
-    <!-- answer input -->
-    <form class="answer" id="answerForm" autocomplete="off">
-      <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
-      <input id="answerInput" type="text" placeholder="TYPE A PLAYER + ENTER"
-             aria-label="Your answer" aria-autocomplete="list" aria-controls="suggestions"
-             aria-expanded="false" enterkeyhint="go" spellcheck="false" disabled>
-      <button type="button" class="caret" id="caretBtn" aria-label="Show name suggestions" disabled>
-        <svg viewBox="0 0 7 4" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z" fill="#fff"/></svg>
-      </button>
-    </form>
-
-    <!-- start screen -->
-    <div class="overlay" id="startScreen">
-      <div class="card">
-        <div class="eyebrow">4TH QUARTER · DOWN BY 4</div>
-        <h1>Two Minute Drill</h1>
-        <p>You're on your own 25 with two minutes left. Answer football questions to drive 75 yards for the winning touchdown.</p>
-        <ul class="rules">
-          <li><b>Common answer</b><span>5–10 yards</span></li>
-          <li><b>Obscure answer</b><span>Big play</span></li>
-          <li><b>Rarest answer</b><span>Hail Mary TD</span></li>
-          <li><b>Wrong answer</b><span>Incomplete</span></li>
-        </ul>
-        <button class="btn" id="startBtn" type="button">Take the field</button>
-        <p class="error" id="startError" role="alert"></p>
-      </div>
-    </div>
-
-    <!-- end screen -->
-    <div class="overlay" id="endScreen" hidden>
-      <div class="card">
-        <div class="eyebrow">FINAL</div>
-        <h1 id="endTitle">Touchdown!</h1>
-        <div class="end-score" id="endScore">HOME 23 – 21 AWAY</div>
-        <p id="endSub"></p>
-        <div class="stats">
-          <div class="stat"><div class="stat-val" id="statPlays">0</div><div class="stat-label">Plays</div></div>
-          <div class="stat"><div class="stat-val" id="statYards">0</div><div class="stat-label">Yards gained</div></div>
-          <div class="stat"><div class="stat-val" id="statClock">0:00</div><div class="stat-label">Clock left</div></div>
-          <div class="stat"><div class="stat-val name" id="statBest">—</div><div class="stat-label" id="statBestLabel">Best answer</div></div>
+  </header>
+  <main class="shell" id="main">
+    <section id="landing"{% if shared or error %} hidden{% endif %}>
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="label lime"><span class="dot"></span> DAILY FOOTBALL TRIVIA</div>
+          <h1>TWO MINUTE<br><em>DRILL<span>.</span></em></h1>
+          <p>Two minutes. 75 yards. Down by four. Name NFL players to move the chains. The more obscure your answer, the bigger the gain.</p>
+          <div class="hero-actions">
+            <button class="button primary" type="button" data-mode="daily">Play Now <span aria-hidden="true">↗</span></button>
+            <button class="button quiet" type="button" data-open="help">How to play</button>
+          </div>
+          <p id="landingNotice" class="notice" role="status"></p>
         </div>
-        <button class="btn" id="againBtn" type="button">Play again</button>
+        <figure class="hero-board" aria-hidden="true">
+          <div class="broadcast"><span>GAME SITUATION</span><span><i class="dot"></i> ON THE CLOCK</span></div>
+          <div class="hero-score">
+            <div><small>YOU</small><b>17</b></div>
+            <div class="clock"><small>4TH QUARTER</small><b>2:00</b></div>
+            <div><small>OPP</small><b>21</b></div>
+          </div>
+          <canvas id="heroField" width="1000" height="520"></canvas>
+          <figcaption><strong>OWN 25</strong><span>75 YARDS TO THE END ZONE</span></figcaption>
+        </figure>
       </div>
-    </div>
+      <section class="modes" aria-label="Game modes">
+        <article class="mode daily">
+          <div class="mode-top"><span class="mode-symbol" aria-hidden="true">◷</span><span class="label" id="dailyBadge">DAILY CHALLENGE</span></div>
+          <h2>Daily Drive</h2><p>Same questions for everyone. One ranked drive a day.</p>
+          <button type="button" class="mode-action" data-mode="daily">Play today <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="mode">
+          <div class="mode-top"><span class="mode-symbol" aria-hidden="true">∞</span><span class="label">TIMED PLAY</span></div>
+          <h2>Unlimited Play</h2><p>Fresh questions every drive. Run it back anytime.</p>
+          <button type="button" class="mode-action" data-mode="unlimited">Take the field <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="mode">
+          <div class="mode-top"><span class="mode-symbol" aria-hidden="true">◎</span><span class="label">UNTIMED PLAY</span></div>
+          <h2>Practice</h2><p>Play at your pace and see eligible answers after each play.</p>
+          <button type="button" class="mode-action" data-mode="practice">Start practice <span aria-hidden="true">→</span></button>
+        </article>
+      </section>
+    </section>
+    <section id="drive" hidden aria-label="Live drive">
+      <div class="drive-top"><span class="label lime" id="driveMode"></span><button type="button" class="text-action" id="returnHome">← Home</button></div>
+      <div class="game-score" aria-label="Scoreboard">
+        <div><small>YOU</small><strong id="homeScore">17</strong></div>
+        <div class="clock"><small>4TH QUARTER</small><strong id="clock" role="timer" aria-label="Time remaining">2:00</strong></div>
+        <div><small>OPP</small><strong id="awayScore">21</strong></div>
+      </div>
+      <div class="game-grid">
+        <section class="play-call" aria-label="Question">
+          <div class="label lime" id="category"></div>
+          <h1 id="question" tabindex="-1"></h1>
+          <p class="scope" id="scope"></p>
+          <form id="answerForm" autocomplete="off">
+            <label for="answer">Player name</label>
+            <div class="input-row"><input id="answer" type="text" maxlength="80" placeholder="Enter an NFL player" enterkeyhint="send" autocapitalize="words" spellcheck="false" required>
+              <button class="button primary" id="submit" type="submit">Submit <span aria-hidden="true">→</span></button></div>
+          </form>
+          <div id="choices" class="choices" hidden></div>
+          <div class="play-actions"><button type="button" class="text-action" id="skip">Skip question</button><button type="button" class="text-action" id="retry" hidden>Retry connection</button></div>
+          <p id="feedback" role="status" aria-atomic="true"></p>
+          <details id="review" hidden><summary>See eligible players</summary><p id="examples"></p></details>
+        </section>
+        <section class="field-panel" aria-label="Field position">
+          <div class="broadcast"><span id="spot">OWN 25</span><span id="distance">75 YDS TO GO</span></div>
+          <canvas id="field" aria-hidden="true"></canvas>
+          <div class="field-footer"><label for="progress">Drive progress</label><progress id="progress" max="75" value="0">0</progress><span id="driveYards">0 YDS</span></div>
+          <p id="hail" class="hail" hidden>Hail Mary in play</p>
+        </section>
+      </div>
+    </section>
+    <section class="result-panel" id="results"{% if not shared and not error %} hidden{% endif %} aria-labelledby="resultTitle">
+      <p class="label lime" id="resultMode">{% if shared and shared.daily %}DAILY DRIVE #{{ shared.daily.number }}{% elif shared %}DRIVE RESULT{% endif %}</p>
+      <h1 tabindex="-1" id="resultTitle">{% if error %}Result not found{% elif shared %}{{ "Touchdown!" if shared.status == "touchdown" else "Final drive" }}{% endif %}</h1>
+      <p id="resultSub">{% if error %}This result link may be incomplete.{% elif shared %}{{ shared.score.home }}–{{ shared.score.away }} final · {{ shared.yards }} yards · {{ shared.correct }} correct{% endif %}</p>
+      <dl id="resultMetrics" class="result-metrics" hidden></dl>
+      <p id="recordNote" class="result-note" hidden></p>
+      <details id="postReview" hidden><summary>Review missed questions</summary><ol id="postExamples"></ol></details>
+      <div class="hero-actions">
+        <button type="button" class="button primary" id="replay"{% if shared or error %} data-mode="daily"{% endif %}>{{ "Play your drive" if shared or error else "Play again" }}</button>
+        <button type="button" class="button secondary" id="share"{% if shared or error %} hidden{% endif %}>Share result</button>
+        <button type="button" class="button quiet" id="resultsHome">← Home</button>
+      </div>
+      <p id="shareNotice" class="notice" role="status"></p>
+      <textarea id="shareFallback" aria-label="Result text to copy" readonly hidden></textarea>
+    </section>
   </main>
-
-  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/field.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+  <footer class="site-footer">
+    <div class="shell footer-inner"><p>Two Minute Drill is an independent football trivia game. No NFL affiliation.</p>
+      <div><button type="button" class="text-action" data-open="about">About &amp; data</button><button type="button" class="text-action" data-open="privacy">Privacy</button>{% if feedback_url %}<a href="{{ feedback_url }}">Feedback</a>{% endif %}</div>
+    </div>
+  </footer>
+  <dialog id="infoDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-header"><h2 id="dialogTitle"></h2><form method="dialog"><button type="submit" class="button quiet" aria-label="Close dialog">✕</button></form></div>
+    <section id="helpPanel" class="dialog-panel" hidden>
+      <ol class="help-list"><li>Start at your own 25, down 21–17 in the fourth quarter.</li><li>Name an eligible player for each prompt. Clear typos are understood. You can use each player once per drive.</li><li>Common answers gain 5–10 yards. Uncommon answers gain 12–20. Rare answers gain 25–35. Gains stop at the goal line.</li><li>After {{ rules.hailMinCorrect }} correct answers, a qualifying long shot can score from {{ rules.hailMinDistance }} or more yards out.</li><li>A non-scoring play, miss or skip runs {{ rules.runoff }} seconds off the clock. The clock keeps running while you type.</li></ol>
+      <p>Daily Drive resets at 00:00 UTC. Practice has no clock. Rarity is estimated from recorded NFL games and career production.</p>
+    </section>
+    <section id="leaderboardPanel" class="dialog-panel" hidden>
+      <p id="leaderNote" role="status"></p>
+      <ol id="leaders" class="leaders"></ol>
+      <div class="pagination"><button type="button" id="previous" class="button quiet" disabled>Previous</button><button type="button" id="next" class="button quiet" disabled>Next</button></div>
+      <p>Touchdowns and yards come first, then time left and accuracy. Set a display name in My stats to appear here.</p>
+    </section>
+    <section id="statsPanel" class="dialog-panel" hidden>
+      <p id="statsNote" role="status"></p><dl id="personalStats" class="result-metrics"></dl>
+      <form id="profile"><label for="displayName">Leaderboard display name</label><p>Clear your name to hide your entries.</p><div class="input-row"><input id="displayName" maxlength="24" placeholder="Display name"><button type="submit" class="button primary">Save</button></div></form>
+    </section>
+    <section id="aboutPanel" class="dialog-panel" hidden><p>Two Minute Drill is built around a game-winning NFL drive. Statistics cover 1999–2025 regular seasons. Team questions use recorded player stats for that franchise. Player profiles and draft facts come from the nflverse player catalog.</p><p>Football data adapted from <a href="https://github.com/nflverse/nflverse-data">nflverse contributors</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Franchise names and player names are used to identify trivia subjects.</p></section>
+    <section id="privacyPanel" class="dialog-panel" hidden><p>A guest cookie keeps this browser’s drives and records together. A display name is optional and appears on the leaderboard if supplied. Share links reveal the result and performance totals.</p><p>We store gameplay outcomes and aggregate counts. Submitted raw names are kept in this tab while retrying. Clearing browser data removes access to this browser’s guest record.</p></section>
+  </dialog>
 </body>
 </html>
