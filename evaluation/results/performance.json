@@ -1,0 +1,29 @@
+{
+  "catalog_startup_ms": 881.03,
+  "daily_question_selection": {
+    "count": 300,
+    "p50_ms": 0.188,
+    "p95_ms": 0.224
+  },
+  "score": {
+    "count": 1000,
+    "p50_ms": 0.001,
+    "p95_ms": 0.001
+  },
+  "http_start": {
+    "count": 10,
+    "p50_ms": 7.446,
+    "p95_ms": 8.629
+  },
+  "http_answer": {
+    "count": 50,
+    "p50_ms": 5.545,
+    "p95_ms": 9.262
+  },
+  "http_leaderboard": {
+    "count": 30,
+    "p50_ms": 5.34,
+    "p95_ms": 11.252
+  },
+  "initial_asset_bytes": 78159
+}

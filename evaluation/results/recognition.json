@@ -1,0 +1,686 @@
+{
+  "development": {
+    "cases": 19,
+    "baseline": {
+      "accuracy": 0.4211,
+      "precision": 1.0,
+      "recall": 0.2857,
+      "f1": 0.4444,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.7143,
+      "ambiguity_precision": 1.0,
+      "ambiguity_recall": 1.0,
+      "eligibility_cases_correct": 2,
+      "eligibility_cases": 2,
+      "latency_us": {
+        "mean": 0.68,
+        "median": 0.65,
+        "p95": 0.78,
+        "p99": 1.2
+      },
+      "categories": {
+        "exact": {
+          "total": 1,
+          "correct": 1
+        },
+        "case_spacing": {
+          "total": 1,
+          "correct": 1
+        },
+        "alias": {
+          "total": 2,
+          "correct": 0
+        },
+        "minor_typo": {
+          "total": 2,
+          "correct": 0
+        },
+        "major_typo": {
+          "total": 1,
+          "correct": 0
+        },
+        "surname": {
+          "total": 1,
+          "correct": 0
+        },
+        "initials": {
+          "total": 2,
+          "correct": 0
+        },
+        "suffix": {
+          "total": 1,
+          "correct": 0
+        },
+        "conflicting_suffix": {
+          "total": 1,
+          "correct": 1
+        },
+        "apostrophe": {
+          "total": 1,
+          "correct": 0
+        },
+        "ambiguity": {
+          "total": 1,
+          "correct": 1
+        },
+        "overbroad": {
+          "total": 1,
+          "correct": 0
+        },
+        "eligible": {
+          "total": 1,
+          "correct": 1
+        },
+        "ineligible": {
+          "total": 1,
+          "correct": 1
+        },
+        "fabricated": {
+          "total": 1,
+          "correct": 1
+        },
+        "unrelated": {
+          "total": 1,
+          "correct": 1
+        }
+      },
+      "failures": [
+        {
+          "input": "Pat Mahomes",
+          "expected": "00-0033873",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Patrick Mahoms",
+          "expected": "00-0033873",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Patrcik Mahomes",
+          "expected": "00-0033873",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Patrix Mahoams",
+          "expected": "00-0033873",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Mahomes",
+          "expected": "00-0033873",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "T J Watt",
+          "expected": "00-0033886",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "TJ Watt",
+          "expected": "00-0033886",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Odell Beckham",
+          "expected": "00-0031235",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "D\u2019Andre Swift",
+          "expected": "00-0036275",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Hollywood Brown",
+          "expected": "00-0035662",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Smith",
+          "expected": "partial",
+          "status": "unknown",
+          "ids": []
+        }
+      ]
+    },
+    "production": {
+      "accuracy": 0.9474,
+      "precision": 1.0,
+      "recall": 0.9286,
+      "f1": 0.963,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0714,
+      "ambiguity_precision": 1.0,
+      "ambiguity_recall": 1.0,
+      "eligibility_cases_correct": 2,
+      "eligibility_cases": 2,
+      "latency_us": {
+        "mean": 4.14,
+        "median": 3.26,
+        "p95": 7.71,
+        "p99": 8.64
+      },
+      "categories": {
+        "exact": {
+          "total": 1,
+          "correct": 1
+        },
+        "case_spacing": {
+          "total": 1,
+          "correct": 1
+        },
+        "alias": {
+          "total": 2,
+          "correct": 2
+        },
+        "minor_typo": {
+          "total": 2,
+          "correct": 2
+        },
+        "major_typo": {
+          "total": 1,
+          "correct": 0
+        },
+        "surname": {
+          "total": 1,
+          "correct": 1
+        },
+        "initials": {
+          "total": 2,
+          "correct": 2
+        },
+        "suffix": {
+          "total": 1,
+          "correct": 1
+        },
+        "conflicting_suffix": {
+          "total": 1,
+          "correct": 1
+        },
+        "apostrophe": {
+          "total": 1,
+          "correct": 1
+        },
+        "ambiguity": {
+          "total": 1,
+          "correct": 1
+        },
+        "overbroad": {
+          "total": 1,
+          "correct": 1
+        },
+        "eligible": {
+          "total": 1,
+          "correct": 1
+        },
+        "ineligible": {
+          "total": 1,
+          "correct": 1
+        },
+        "fabricated": {
+          "total": 1,
+          "correct": 1
+        },
+        "unrelated": {
+          "total": 1,
+          "correct": 1
+        }
+      },
+      "failures": [
+        {
+          "input": "Patrix Mahoams",
+          "expected": "00-0033873",
+          "status": "unknown",
+          "ids": []
+        }
+      ]
+    }
+  },
+  "heldout": {
+    "cases": 61,
+    "baseline": {
+      "accuracy": 0.4754,
+      "precision": 0.9375,
+      "recall": 0.3571,
+      "f1": 0.5172,
+      "false_positive_rate": 0.0526,
+      "false_negative_rate": 0.6429,
+      "ambiguity_precision": 0.75,
+      "ambiguity_recall": 0.6,
+      "eligibility_cases_correct": 5,
+      "eligibility_cases": 5,
+      "latency_us": {
+        "mean": 0.73,
+        "median": 0.7,
+        "p95": 0.88,
+        "p99": 1.2
+      },
+      "categories": {
+        "exact": {
+          "total": 6,
+          "correct": 6
+        },
+        "case_spacing": {
+          "total": 3,
+          "correct": 3
+        },
+        "minor_typo": {
+          "total": 8,
+          "correct": 0
+        },
+        "major_typo": {
+          "total": 5,
+          "correct": 0
+        },
+        "initials": {
+          "total": 4,
+          "correct": 0
+        },
+        "hyphen": {
+          "total": 2,
+          "correct": 0
+        },
+        "apostrophe": {
+          "total": 2,
+          "correct": 0
+        },
+        "accent": {
+          "total": 1,
+          "correct": 0
+        },
+        "ambiguity": {
+          "total": 5,
+          "correct": 3
+        },
+        "suffix": {
+          "total": 2,
+          "correct": 1
+        },
+        "conflicting_suffix": {
+          "total": 2,
+          "correct": 2
+        },
+        "surname": {
+          "total": 1,
+          "correct": 0
+        },
+        "alias": {
+          "total": 3,
+          "correct": 0
+        },
+        "overbroad": {
+          "total": 3,
+          "correct": 0
+        },
+        "ineligible": {
+          "total": 2,
+          "correct": 2
+        },
+        "eligible": {
+          "total": 3,
+          "correct": 3
+        },
+        "fabricated": {
+          "total": 4,
+          "correct": 4
+        },
+        "unrelated": {
+          "total": 5,
+          "correct": 5
+        }
+      },
+      "failures": [
+        {
+          "input": "CeeDee Lmb",
+          "expected": "00-0036358",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Rachad White",
+          "expected": "00-0037256",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Russel Wilson",
+          "expected": "00-0029263",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Puka Nacuaa",
+          "expected": "00-0039075",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Matthew Staford",
+          "expected": "00-0026498",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Travis Kecle",
+          "expected": "00-0030506",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Jalen Hurst",
+          "expected": "00-0036389",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Alvn Kamara",
+          "expected": "00-0033906",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Quinten Johnsten",
+          "expected": "00-0038544",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Kirt Cuzzins",
+          "expected": "00-0029604",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Sakon Barkly",
+          "expected": "00-0034844",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Hason Redik",
+          "expected": "00-0033875",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Chrischn McCafry",
+          "expected": "00-0033280",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "C J Stroud",
+          "expected": "00-0039163",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "AJ Brown",
+          "expected": "00-0035676",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "J K Dobbins",
+          "expected": "00-0036158",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "D.K. Metcalf",
+          "expected": "00-0035640",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Amon Ra St Brown",
+          "expected": "00-0036963",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Amon\u2013Ra St. Brown",
+          "expected": "00-0036963",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Ja\u2019Marr Chase",
+          "expected": "00-0036900",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Devon Achane",
+          "expected": "00-0039040",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "J\u00e1marr Chase",
+          "expected": "00-0036900",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Robert Griffin",
+          "expected": "ambiguous",
+          "status": "matched",
+          "ids": [
+            "00-0029532"
+          ]
+        },
+        {
+          "input": "Brian Thomas Jr",
+          "expected": "00-0039893",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Roethlisberger",
+          "expected": "00-0022924",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Gronkowski",
+          "expected": "ambiguous",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Michael Vick",
+          "expected": "00-0020245",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Megatron",
+          "expected": "00-0025389",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Chad Ochocinco",
+          "expected": "00-0020397",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Brady",
+          "expected": "partial",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Mike Williams",
+          "expected": "partial",
+          "status": "ambiguous",
+          "ids": [
+            "00-0017884",
+            "00-0017890",
+            "00-0021142",
+            "00-0023452",
+            "00-0027702",
+            "00-0033536",
+            "WIL439416",
+            "WIL442647",
+            "WIL453955"
+          ]
+        },
+        {
+          "input": "Peyton",
+          "expected": "partial",
+          "status": "unknown",
+          "ids": []
+        }
+      ]
+    },
+    "production": {
+      "accuracy": 0.8852,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.1667,
+      "ambiguity_precision": 1.0,
+      "ambiguity_recall": 1.0,
+      "eligibility_cases_correct": 5,
+      "eligibility_cases": 5,
+      "latency_us": {
+        "mean": 4.89,
+        "median": 3.71,
+        "p95": 8.61,
+        "p99": 10.38
+      },
+      "categories": {
+        "exact": {
+          "total": 6,
+          "correct": 6
+        },
+        "case_spacing": {
+          "total": 3,
+          "correct": 3
+        },
+        "minor_typo": {
+          "total": 8,
+          "correct": 8
+        },
+        "major_typo": {
+          "total": 5,
+          "correct": 0
+        },
+        "initials": {
+          "total": 4,
+          "correct": 4
+        },
+        "hyphen": {
+          "total": 2,
+          "correct": 2
+        },
+        "apostrophe": {
+          "total": 2,
+          "correct": 2
+        },
+        "accent": {
+          "total": 1,
+          "correct": 1
+        },
+        "ambiguity": {
+          "total": 5,
+          "correct": 5
+        },
+        "suffix": {
+          "total": 2,
+          "correct": 2
+        },
+        "conflicting_suffix": {
+          "total": 2,
+          "correct": 2
+        },
+        "surname": {
+          "total": 1,
+          "correct": 1
+        },
+        "alias": {
+          "total": 3,
+          "correct": 1
+        },
+        "overbroad": {
+          "total": 3,
+          "correct": 3
+        },
+        "ineligible": {
+          "total": 2,
+          "correct": 2
+        },
+        "eligible": {
+          "total": 3,
+          "correct": 3
+        },
+        "fabricated": {
+          "total": 4,
+          "correct": 4
+        },
+        "unrelated": {
+          "total": 5,
+          "correct": 5
+        }
+      },
+      "failures": [
+        {
+          "input": "Quinten Johnsten",
+          "expected": "00-0038544",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Kirt Cuzzins",
+          "expected": "00-0029604",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Sakon Barkly",
+          "expected": "00-0034844",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Hason Redik",
+          "expected": "00-0033875",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Chrischn McCafry",
+          "expected": "00-0033280",
+          "status": "unknown",
+          "ids": []
+        },
+        {
+          "input": "Megatron",
+          "expected": "00-0025389",
+          "status": "incomplete",
+          "ids": []
+        },
+        {
+          "input": "Chad Ochocinco",
+          "expected": "00-0020397",
+          "status": "unknown",
+          "ids": []
+        }
+      ]
+    }
+  }
+}

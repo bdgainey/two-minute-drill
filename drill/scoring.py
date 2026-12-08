@@ -19,16 +19,19 @@ def hail_available(rules, correct, ball):
     return correct >= rules["hailMinCorrect"] and 100 - ball >= rules["hailMinDistance"]
 
 
+def hail_candidate(rules, corpus, question, player_id, rank):
+    return (
+        rank >= rules["hailFrom"]
+        and len(corpus.rarity[question]) >= rules["hailMinAnswers"]
+        and corpus.players[player_id]["prominence"] >= rules["hailMinProminence"]
+    )
+
+
 def score(rules, knowledge, question, pid, ball, correct):
     rarity = knowledge.rarity[question].get(pid)
     if rarity is None:
         return evaluate_play(None, ball), None
-    if (
-        rarity >= rules["hailFrom"]
-        and len(knowledge.rarity[question]) >= rules["hailMinAnswers"]
-        and knowledge.players[pid]["prominence"] >= rules["hailMinProminence"]
-        and hail_available(rules, correct, ball)
-    ):
+    if hail_available(rules, correct, ball) and hail_candidate(rules, knowledge, question, pid, rarity):
         tier, base, top = "hail_mary", 0, 1
     elif rarity >= rules["rareFrom"]:
         tier, base, top = "rare", rules["rareFrom"], 1

@@ -7,7 +7,7 @@ from sqlalchemy import select
 
 from .db import daily, events, games, guests, start_requests, submissions
 from .knowledge import load_knowledge
-from .scoring import hail_available, score
+from .scoring import hail_available, hail_candidate, score
 
 EPOCH = date(2026, 1, 1)
 MODES = ("daily", "unlimited", "practice", "daily_practice")
@@ -269,7 +269,12 @@ class GameService:
             "deadline": game["deadline"],
             "playNumber": game["cursor"] + (1 if active else 0),
             "choices": choices,
-            "hailAvailable": active and hail_available(game["rules"], game["correct"], game["ball"]),
+            "hailAvailable": bool(question)
+            and hail_available(game["rules"], game["correct"], game["ball"])
+            and any(
+                hail_candidate(game["rules"], corpus, question["id"], pid, rank)
+                for pid, rank in corpus.rarity[question["id"]].items()
+            ),
             "feedback": game["last"],
             "runoff": game["rules"]["runoff"],
             "result": None if active else result_summary(game),
@@ -313,6 +318,11 @@ class GameService:
                 if match.status == "ambiguous":
                     feedback = {"kind": "ambiguous", "message": "Which player did you mean?"}
                     self.change(conn, game, pending=list(match.ids), revision=revision, last=feedback)
+                    self.record(conn, game, question, payload, now, feedback)
+                    return self.view(game, now)
+                if match.status == "incomplete":
+                    feedback = {"kind": "needs_detail", "message": "Enter a more specific player name."}
+                    self.change(conn, game, pending=None, revision=revision, last=feedback)
                     self.record(conn, game, question, payload, now, feedback)
                     return self.view(game, now)
                 if match.status == "matched":
